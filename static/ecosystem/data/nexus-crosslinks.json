@@ -396,7 +396,7 @@
         {
           "label": "Yakusmart",
           "href": "/s/yakusmart/",
-          "inferred": true,
+          "inferred": false,
           "kind": "solution"
         }
       ],
@@ -404,7 +404,7 @@
         {
           "label": "Yakusmart",
           "href": "/s/yakusmart/",
-          "inferred": true,
+          "inferred": false,
           "kind": "startup"
         }
       ]

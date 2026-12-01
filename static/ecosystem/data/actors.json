@@ -12225,12 +12225,14 @@
   "website": "https://www.bancamia.com.co/",
   "geo": {
    "precision": "country",
-   "country": "Colombia"
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.fundacionmicrofinanzasbbva.org/entidades/bancamia/"
   },
   "nexus": {},
   "card": {
    "ecosystem_role": "Microfinance bank for microentrepreneurs and financial inclusion.",
-   "description": "Bancamía, entidad de la Fundación Microfinanzas BBVA, profundiza la inclusión financiera en las regiones de Colombia."
+   "description": "Bancamía es el primer banco de microfinanzas creado en Colombia el 14 de octubre de 2008, como resultado de la unión de la Corporación Mundial de la Mujer Colombia, la Corporación Mundial de la Mujer Medellín y la Fundación Microfinanzas BBVA."
   }
  },
  {
@@ -12243,12 +12245,34 @@
   "website": "https://www.bancocajasocial.com/",
   "geo": {
    "precision": "country",
-   "country": "Colombia"
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.bancocajasocial.com/"
   },
   "nexus": {},
   "card": {
    "ecosystem_role": "Commercial bank (Grupo Social) with SME and retail finance.",
-   "description": "Banco Caja Social — Su Banco Amigo; financiación para personas y empresas en Colombia."
+   "description": "Banco Caja Social | Su Banco Amigo"
+  }
+ },
+ {
+  "id": "co-cooperacion-suiza-seco",
+  "name": "Cooperación Suiza (SECO) en Colombia",
+  "type": "org",
+  "category": "international",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.seco-cooperation.admin.ch/en/colombia",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.seco-cooperation.admin.ch/en/colombia"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "Swiss economic cooperation supporting sustainable economies.",
+   "description": "Colombia is a priority country for the Swiss international cooperation, including SECO's economic cooperation and development."
   }
  },
  {
@@ -12261,12 +12285,14 @@
   "website": "https://www.corficolombiana.com/",
   "geo": {
    "precision": "country",
-   "country": "Colombia"
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.grupoaval.com/wps/portal/aval/portafolio-de-marcas/corficolombiana"
   },
   "nexus": {},
   "card": {
    "ecosystem_role": "Development finance company of Grupo Aval.",
-   "description": "Corficolombiana financia proyectos productivos e infraestructura para el desarrollo sostenible en Colombia."
+   "description": "Corficolombiana"
   }
  },
  {
@@ -12279,12 +12305,34 @@
   "website": "https://fondoaccion.org/",
   "geo": {
    "precision": "country",
-   "country": "Colombia"
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://fondoaccion.org/"
   },
   "nexus": {},
   "card": {
    "ecosystem_role": "Philanthropic fund for conservation and climate territories.",
    "description": "Trabajamos junto a organizaciones de base, ONGs, cooperación internacional, gobierno y sector privado para crear territorios posibles."
+  }
+ },
+ {
+  "id": "co-giz-colombia",
+  "name": "GIZ Colombia",
+  "type": "org",
+  "category": "international",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.giz.de/en/worldwide/397.html",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.giz.de/en/worldwide/397.html"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "German development cooperation implementing climate and governance projects.",
+   "description": "GIZ works in Colombia on behalf of the German Federal Ministry for Economic Cooperation and Development (BMZ)."
   }
  },
  {
@@ -12297,30 +12345,14 @@
   "website": "https://www.idblab.org/",
   "geo": {
    "precision": "country",
-   "country": "Colombia"
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.idblab.org/"
   },
   "nexus": {},
   "card": {
    "ecosystem_role": "IADB venture platform financing innovative startups in LAC.",
-   "description": "IDB Lab finances knowledge, connections and blended finance for entrepreneurs addressing development challenges in Latin America and the Caribbean."
-  }
- },
- {
-  "id": "co-fomin-iadb",
-  "name": "Fondo Multilateral de Inversiones (FOMIN)",
-  "type": "org",
-  "category": "funder",
-  "country": "Colombia",
-  "city": "Bogotá",
-  "website": "https://www.iadb.org/es/quienes-somos/institucional/fondo-multilateral-de-inversiones-fomin",
-  "geo": {
-   "precision": "country",
-   "country": "Colombia"
-  },
-  "nexus": {},
-  "card": {
-   "ecosystem_role": "IADB early-stage equity and mezzanine for MSMEs.",
-   "description": "El Fondo Multilateral de Inversiones del BID apoya el desarrollo empresarial de pequeñas y medianas empresas en América Latina y el Caribe."
+   "description": "IDB Lab and Recast Capital Join Forces to Strengthen Venture Capital Ecosystems in Latin America and the Caribbean"
   }
  },
  {
@@ -12333,7 +12365,9 @@
   "website": "https://www.jica.go.jp/english/overseas/colombia/index.html",
   "geo": {
    "precision": "country",
-   "country": "Colombia"
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.jica.go.jp/english/overseas/colombia/index.html"
   },
   "nexus": {},
   "card": {
@@ -12342,39 +12376,23 @@
   }
  },
  {
-  "id": "co-giz-colombia",
-  "name": "GIZ Colombia",
+  "id": "co-mi-banco-bbva-microcredito",
+  "name": "Mi Banco (Fundación Microfinanzas BBVA)",
   "type": "org",
-  "category": "international",
+  "category": "funder",
   "country": "Colombia",
   "city": "Bogotá",
-  "website": "https://www.giz.de/en/html/index.html",
+  "website": "https://www.mibanco.com.co/",
   "geo": {
    "precision": "country",
-   "country": "Colombia"
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.mibanco.com.co/"
   },
   "nexus": {},
   "card": {
-   "ecosystem_role": "German development cooperation implementing climate and governance projects.",
-   "description": "Die GIZ unterstützt die deutsche Entwicklungszusammenarbeit in Partnerländern weltweit, einschließlich Klima- und Umweltprogramme in Kolumbien."
-  }
- },
- {
-  "id": "co-cooperacion-suiza-seco",
-  "name": "Cooperación Suiza (SECO) en Colombia",
-  "type": "org",
-  "category": "international",
-  "country": "Colombia",
-  "city": "Bogotá",
-  "website": "https://www.eda.admin.ch/bogota",
-  "geo": {
-   "precision": "country",
-   "country": "Colombia"
-  },
-  "nexus": {},
-  "card": {
-   "ecosystem_role": "Swiss economic cooperation supporting sustainable economies.",
-   "description": "La Embajada de Suiza y la cooperación económica SECO apoyan iniciativas de desarrollo sostenible y clima en Colombia."
+   "ecosystem_role": "Microfinance institution backing inclusive finance and SME credit.",
+   "description": "En Mibanco, ofrecemos créditos y soluciones financieras adaptadas a tus necesidades."
   }
  }
 ]

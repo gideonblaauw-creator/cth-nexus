@@ -28,9 +28,11 @@ def main() -> None:
     if missing_new:
         raise SystemExit(f"Built actors.json missing new ids: {sorted(missing_new)[:5]}")
     out = [main_by[i] for i in main_order]
-    for a in cur:
-        if a["id"] in added:
-            out.append(cur_new[a["id"]])
+    for aid in sorted(added):
+        if aid in main_by:
+            continue
+        if aid in cur_new:
+            out.append(cur_new[aid])
     ACTORS.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"actors.json: {len(main_by)} main rows preserved + {len(added)} new → {len(out)}")
 
