@@ -60,8 +60,16 @@ def geo_by_id() -> dict[str, dict]:
     return out
 
 
+def p3_22_added_ids() -> set[str]:
+    if not CO_V1_REPORT.is_file():
+        return set()
+    doc = json.loads(CO_V1_REPORT.read_text(encoding="utf-8"))
+    return set(doc.get("p3_22_added") or [])
+
+
 def main() -> None:
     touch_only = colombia_v1_added_ids()
+    skip_p3_22 = p3_22_added_ids()
     if touch_only is None:
         run_sv_geocode_policy()
     if not RAW.exists():
@@ -71,6 +79,8 @@ def main() -> None:
     n = 0
     for a in actors:
         aid = a["id"]
+        if aid in skip_p3_22:
+            continue
         if touch_only is not None and aid not in touch_only:
             continue
         g = merged.get(aid)

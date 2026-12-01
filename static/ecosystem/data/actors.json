@@ -12214,5 +12214,185 @@
    "ecosystem_role": "Specialized media on renewables and energy transition in LATAM.",
    "description": "Specialized media on renewables and energy transition in LATAM."
   }
+ },
+ {
+  "id": "co-bancamia",
+  "name": "Bancamía",
+  "type": "org",
+  "category": "finance",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.bancamia.com.co/",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.fundacionmicrofinanzasbbva.org/entidades/bancamia/"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "Microfinance bank for microentrepreneurs and financial inclusion.",
+   "description": "Bancamía es el primer banco de microfinanzas creado en Colombia el 14 de octubre de 2008, como resultado de la unión de la Corporación Mundial de la Mujer Colombia, la Corporación Mundial de la Mujer Medellín y la Fundación Microfinanzas BBVA."
+  }
+ },
+ {
+  "id": "co-banco-caja-social",
+  "name": "Banco Caja Social",
+  "type": "org",
+  "category": "finance",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.bancocajasocial.com/",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.bancocajasocial.com/"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "Commercial bank (Grupo Social) with SME and retail finance.",
+   "description": "Banco Caja Social | Su Banco Amigo"
+  }
+ },
+ {
+  "id": "co-cooperacion-suiza-seco",
+  "name": "Cooperación Suiza (SECO) en Colombia",
+  "type": "org",
+  "category": "international",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.seco-cooperation.admin.ch/en/colombia",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.seco-cooperation.admin.ch/en/colombia"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "Swiss economic cooperation supporting sustainable economies.",
+   "description": "Colombia is a priority country for the Swiss international cooperation, including SECO's economic cooperation and development."
+  }
+ },
+ {
+  "id": "co-corficolombiana",
+  "name": "Corficolombiana",
+  "type": "org",
+  "category": "finance",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.corficolombiana.com/",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.corficolombiana.com/"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "Development finance company of Grupo Aval.",
+   "description": ""
+  }
+ },
+ {
+  "id": "co-fondo-accion",
+  "name": "Fondo Acción",
+  "type": "org",
+  "category": "funder",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://fondoaccion.org/",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://fondoaccion.org/"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "Philanthropic fund for conservation and climate territories.",
+   "description": "Trabajamos junto a organizaciones de base, ONGs, cooperación internacional, gobierno y sector privado para crear territorios posibles."
+  }
+ },
+ {
+  "id": "co-giz-colombia",
+  "name": "GIZ Colombia",
+  "type": "org",
+  "category": "international",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.giz.de/en/worldwide/397.html",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.giz.de/en/worldwide/397.html"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "German development cooperation implementing climate and governance projects.",
+   "description": "GIZ works in Colombia on behalf of the German Federal Ministry for Economic Cooperation and Development (BMZ)."
+  }
+ },
+ {
+  "id": "co-idb-lab",
+  "name": "IDB Lab",
+  "type": "org",
+  "category": "funder",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.idblab.org/",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.idblab.org/"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "IADB venture platform financing innovative startups in LAC.",
+   "description": "IDB Lab and Recast Capital Join Forces to Strengthen Venture Capital Ecosystems in Latin America and the Caribbean"
+  }
+ },
+ {
+  "id": "co-inversor-colombia",
+  "name": "Inversor Colombia",
+  "type": "org",
+  "category": "funder",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.inversor.org.co/",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.inversor.org.co/"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "Impact investment fund manager for purpose-driven companies in Colombia.",
+   "description": "Fondos con Propósito: son el vehículo de Inverisón de Impacto que canaliza recursos hacia empresas que cuentan con modelos de negocio innovadores, y que tienen en su ADN generar un impacto social y ambiental positivo en su entorno."
+  }
+ },
+ {
+  "id": "co-jica-colombia",
+  "name": "JICA Colombia",
+  "type": "org",
+  "category": "international",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.jica.go.jp/english/overseas/colombia/index.html",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.jica.go.jp/english/overseas/colombia/index.html"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "Japanese bilateral cooperation agency in Colombia.",
+   "description": "The domestic armed conflict in Colombia lasting more than 50 years has brought about deterioration of public security and large numbers of conflict victims."
+  }
  }
 ]

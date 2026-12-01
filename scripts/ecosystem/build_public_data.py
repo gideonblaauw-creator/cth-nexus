@@ -171,7 +171,11 @@ def normalize_geo(raw: dict, geo: dict | None) -> dict:
             if geo.get(k) is not None or k in ("lat", "lng", "precision")
         }
     if prec == "country" or geo.get("lat") is None:
-        return geocode_actor({**raw, "geo": geo, "id": raw["id"]})["geo"]
+        out = geocode_actor({**raw, "geo": geo, "id": raw["id"]})["geo"]
+        for k in ("source_url", "city", "location_note"):
+            if geo.get(k) is not None:
+                out[k] = geo[k]
+        return out
     # Legacy jittered coords without precision → do not keep fake pins
     return geocode_actor({**raw, "id": raw["id"]})["geo"]
 

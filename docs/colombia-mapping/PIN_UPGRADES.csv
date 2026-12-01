@@ -1,0 +1,80 @@
+actor_id,name,category,current_precision,proposed_address,proposed_city,address_verified,address_source_url,notes
+co-adaptation-fund-colombia-projects,Adaptation Fund (Colombia projects),funder,country,,Washington,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-alpina,Alpina,corporate,country,,Sopó,deferred,,deferred_pr124 — see PR #124 location-corrections-draft.json
+co-alqueria,Alquería,corporate,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-apps-co,APPS.CO,accelerator,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-banco-agrario-de-colombia,Banco Agrario de Colombia,finance,country,Carrera 8 No. 15 - 43 Bogotá D.C,Bogotá,yes,https://www.bancoagrario.gov.co,
+co-banco-de-bogota-grupo-aval,Banco de Bogotá (Grupo Aval),finance,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-banco-mundial-colombia,Banco Mundial – Colombia,international,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-bancoldex-capital-lp-investments,Bancóldex Capital (LP investments),funder,country,Calle 28 No. 13 A-15 piso 39 al 42 C.P.110311 Horario de atenci,Bogotá,yes,https://www.bancoldex.com,
+co-bid-colombia,BID – Colombia,international,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-blu-radio,Blu Radio,media,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-bolsa-de-valores-de-colombia-bvc,Bolsa de Valores de Colombia (BVC),finance,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-camara-de-comercio-de-barranquilla,Cámara de Comercio de Barranquilla,chamber,country,Carrera 53 No. 106-280,Barranquilla,yes,https://www.camarabaq.org.co,
+co-camara-de-comercio-de-bogota,Cámara de Comercio de Bogotá,chamber,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-camara-de-comercio-de-bucaramanga,Cámara de Comercio de Bucaramanga,chamber,country,Carrera 19 No. 36 - 20 Centro,Bucaramanga,yes,https://www.camaradirecta.com,
+co-camara-de-comercio-de-cali,Cámara de Comercio de Cali,chamber,country,Calle 8 No. 3 - 14 Línea de servicio al cliente,Cali,yes,https://www.ccc.org.co,
+co-camara-de-comercio-de-cartagena,Cámara de Comercio de Cartagena,chamber,country,,Cartagena,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-camara-de-comercio-de-cucuta,Cámara de Comercio de Cúcuta,chamber,country,,Cúcuta,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-camara-de-comercio-de-medellin-para-antioquia,Cámara de Comercio de Medellín para Antioquia,chamber,country,Calle 53 No. 45-77 Medellín,Medellín,yes,https://www.camaramedellin.com.co,
+co-camara-de-comercio-de-pereira,Cámara de Comercio de Pereira,chamber,country,,Pereira,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-colombia-potencia-digital-emprendimiento-digital,Colombia Potencia Digital – Emprendimiento Digital,accelerator,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-conservation-international-colombia,Conservation International Colombia,ngo_foundation,country,Carrera 13 # 71 - 41 Bogotá - Colombia Correo,Bogotá,yes,https://www.conservation.org.co,
+co-creg,CREG,government,country,,"Bogotá, D.C.",no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-davivienda,Davivienda,finance,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-dinero,Dinero,media,country,carrera con consejos de liderazgo,Bogotá,yes,https://www.dinero.com,
+co-el-espectador,El Espectador,media,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-energia-estrategica,Energía Estratégica,media,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-estrategia-colombia-carbono-neutral-2050-e2050,Estrategia Colombia Carbono Neutral 2050 (E2050),policy,country,Calle 37 Nº 8-40,Bogotá,yes,https://www.minambiente.gov.co,
+co-fcp-bancoldex-capital-fondo-de-fondos,FCP Bancóldex Capital Fondo de Fondos,funder,country,Calle 28 # 13 A 24 Edificio Museo Parque Central Piso 6 Torre B Bogotá D.C. Correo electrón,Bogotá,yes,https://fiducoldex.com.co,
+co-fenoge,FENOGE,funder,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-fiducoldex,Fiducoldex,finance,country,Calle 28 # 13 A 24 Edificio Museo Parque Central Piso 6 Torre B Bogotá D.C. Correo electrón,Bogotá,yes,https://fiducoldex.com.co,
+co-finagro,Finagro,finance,country,Cra. 13 No. 28-17 pisos 2,Bogotá,yes,https://www.finagro.com.co,
+co-findeter,Findeter,funder,country,Carrera 52 # 76 167 Edificio Atlantic Center Oficina,Bogotá,yes,https://findeter.gov.co,
+co-fondo-emprender-sena,Fondo Emprender (SENA),accelerator,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-fondo-patrimonio-natural,Fondo Patrimonio Natural,funder,country,Calle 72 No. 12-65 Piso Sexto,Bogotá,yes,https://www.patrimonionatural.org.co/contacto,
+co-forbes-colombia,Forbes Colombia,media,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-fundacion-bolivar-davivienda,Fundación Bolívar Davivienda,ngo_foundation,country,Av. Calle 26 # 69-63. Piso 11. Bogotá,Bogotá,yes,https://www.fundacionbolivardavivienda.org,
+co-fundacion-grupo-argos,Fundación Grupo Argos,ngo_foundation,country,,Medellín,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-fundacion-mario-santo-domingo,Fundación Mario Santo Domingo,ngo_foundation,country,,Barranquilla,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-fundacion-selva,Fundación Selva,ngo_foundation,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-gef-global-environment-facility,GEF – Global Environment Facility,international,country,,Washington,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-global-environment-facility-colombia,Global Environment Facility (Colombia),funder,country,,Washington,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-hubbog,HubBOG,accelerator,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-ideam,IDEAM,government,country,Calle 25 D No. 96 B - 70 Bogotá D.C. Código Postal,Bogotá,yes,https://www.ideam.gov.co,
+co-ifc-colombia,IFC Colombia,international,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-instituto-de-investigacion-de-recursos-biologicos-alexander-von-humboldt,Instituto de Investigación de Recursos Biológicos Alexander von Humboldt,academia,country,Calle 72 # 12 - 65 Piso 7 Bogotá D.C,Bogotá,yes,https://www.humboldt.org.co,
+co-ipse,IPSE,government,country,,Bogotá,deferred,,deferred_pr124 — see PR #124 location-corrections-draft.json
+co-la-republica,La República,media,country,Carrera 13A # 37 - 32 Tel,Bogotá,yes,https://www.larepublica.co/contactenos,
+co-ley-2169-de-2021-carbono-neutralidad-y-resiliencia,Ley 2169 de 2021 (carbono neutralidad y resiliencia),policy,country,Calle 37 Nº 8-40,Bogotá,yes,https://www.minambiente.gov.co,
+co-minambiente,MinAmbiente,government,country,Calle 37 Nº 8-40,Bogotá,yes,https://www.minambiente.gov.co,
+co-minciencias,MinCiencias,government,country,Avenida Calle 26 No. 57 - 83 Torre 8 - Pisos del 2 al 6 Bogotá,Bogotá,yes,https://minciencias.gov.co,
+co-minenergia,MinEnergía,government,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-ndc-colombia-actualizacion-2020,NDC Colombia (actualización 2020),policy,country,Calle 37 Nº 8-40,Bogotá,yes,https://www.minambiente.gov.co,
+co-nido-distrito-de-innovacion-valle,NIDO (Distrito de Innovación Valle),accelerator,country,,Cali,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-plan-nacional-de-adaptacion-al-cambio-climatico-pnacc,Plan Nacional de Adaptación al Cambio Climático (PNACC),policy,country,Calle 37 Nº 8-40,Bogotá,yes,https://www.minambiente.gov.co,
+co-pnud-colombia,PNUD Colombia,international,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-politica-nacional-de-gestion-del-riesgo-de-desastres,Política Nacional de Gestión del Riesgo de Desastres,policy,country,Avenida Calle 26 No. 92-32 Edificio Gold 4 - piso 2,Bogotá,yes,https://www.gestiondelriesgo.gov.co,
+co-portafolio,Portafolio,media,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-proaves,ProAves,ngo_foundation,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-programa-nacional-de-carbono-neutralidad-y-resiliencia-climatica,Programa Nacional de Carbono Neutralidad y Resiliencia Climática,policy,country,Calle 37 No. 8-40 Bogotá D.C. Horario de atención,Bogotá,yes,https://carbononeutral.minambiente.gov.co,
+co-rcn-radio-noticias,RCN Radio Noticias,media,country,Avenida 68 comenzar,Bogotá,yes,https://www.noticiasrcn.com,
+co-resolucion-creg-174-2021-autogeneracion-solar,Resolución CREG 174/2021 (autogeneración solar),policy,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-resolucion-upme-203-2020-autogeneracion,Resolución UPME 203/2020 (autogeneración),policy,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-ruta-n,Ruta N,accelerator,country,Calle 67 Nº 52-20 Piso 2 Torre A. Medellín - Colombia,Medellín,yes,https://rutanmedellin.org,
+co-semana-sostenible,Semana Sostenible,media,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-sisclima-sistema-nacional-de-cambio-climatico,SISCLIMA – Sistema Nacional de Cambio Climático,policy,country,Calle 37 Nº 8-40,Bogotá,yes,https://www.minambiente.gov.co,
+co-socialab-colombia,Socialab Colombia,accelerator,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-taxonomia-verde-colombia-minhacienda-uvt,Taxonomía verde Colombia (MinHacienda / UVT),policy,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-universidad-de-antioquia,Universidad de Antioquia,academia,country,,Medellín,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-universidad-de-los-andes,Universidad de los Andes,academia,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-universidad-del-rosario,Universidad del Rosario,academia,country,Calle 200 entre Autopista Norte y Cra 7ma,Bogotá,yes,https://www.urosario.edu.co,
+co-universidad-eafit,Universidad EAFIT,academia,country,Carrera 49 N° 7 Sur-50 Línea nacional,Medellín,yes,https://www.eafit.edu.co,
+co-universidad-eia,Universidad EIA,academia,country,,Envigado,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-universidad-industrial-de-santander,Universidad Industrial de Santander,academia,country,,Bucaramanga,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-universidad-nacional-de-colombia,Universidad Nacional de Colombia,academia,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-upme,UPME,government,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-valora-analitik,Valora Analitik,media,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-wayra-hispam-colombia-hub,Wayra Hispam (Colombia hub),accelerator,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-wwf-colombia,WWF Colombia,ngo_foundation,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
+co-wwf-colombia-gcf-accredited-entity-role,WWF Colombia (GCF accredited entity role),international,country,,Bogotá,no,,no_official_address_in_harvest_v1 — keep country pin; manual research needed
