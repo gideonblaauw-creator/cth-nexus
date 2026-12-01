@@ -11596,6 +11596,204 @@
   }
  },
  {
+  "id": "co-bancamia",
+  "name": "Bancamía",
+  "type": "org",
+  "category": "finance",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.bancamia.com.co/",
+  "page": null,
+  "notes": "P3-22 — finance; source https://www.bancamia.com.co/bancamia/",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia"
+  },
+  "nexus": {
+   "card_slug": null
+  },
+  "card": {
+   "ecosystem_role": "Microfinance bank for microentrepreneurs and financial inclusion.",
+   "description": "Bancamía, entidad de la Fundación Microfinanzas BBVA, profundiza la inclusión financiera en las regiones de Colombia."
+  }
+ },
+ {
+  "id": "co-banco-caja-social",
+  "name": "Banco Caja Social",
+  "type": "org",
+  "category": "finance",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.bancocajasocial.com/",
+  "page": null,
+  "notes": "P3-22 — finance",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia"
+  },
+  "nexus": {
+   "card_slug": null
+  },
+  "card": {
+   "ecosystem_role": "Commercial bank (Grupo Social) with SME and retail finance.",
+   "description": "Banco Caja Social — Su Banco Amigo; financiación para personas y empresas en Colombia."
+  }
+ },
+ {
+  "id": "co-corficolombiana",
+  "name": "Corficolombiana",
+  "type": "org",
+  "category": "finance",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.corficolombiana.com/",
+  "page": null,
+  "notes": "P3-22 — finance",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia"
+  },
+  "nexus": {
+   "card_slug": null
+  },
+  "card": {
+   "ecosystem_role": "Development finance company of Grupo Aval.",
+   "description": "Corficolombiana financia proyectos productivos e infraestructura para el desarrollo sostenible en Colombia."
+  }
+ },
+ {
+  "id": "co-fondo-accion",
+  "name": "Fondo Acción",
+  "type": "org",
+  "category": "funder",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://fondoaccion.org/",
+  "page": null,
+  "notes": "P3-22 — funder; official homepage quote",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia"
+  },
+  "nexus": {
+   "card_slug": null
+  },
+  "card": {
+   "ecosystem_role": "Philanthropic fund for conservation and climate territories.",
+   "description": "Trabajamos junto a organizaciones de base, ONGs, cooperación internacional, gobierno y sector privado para crear territorios posibles."
+  }
+ },
+ {
+  "id": "co-idb-lab",
+  "name": "IDB Lab",
+  "type": "org",
+  "category": "funder",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.idblab.org/",
+  "page": null,
+  "notes": "P3-22 — funder; IADB innovation arm with Colombia portfolio",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia"
+  },
+  "nexus": {
+   "card_slug": null
+  },
+  "card": {
+   "ecosystem_role": "IADB venture platform financing innovative startups in LAC.",
+   "description": "IDB Lab finances knowledge, connections and blended finance for entrepreneurs addressing development challenges in Latin America and the Caribbean."
+  }
+ },
+ {
+  "id": "co-fomin-iadb",
+  "name": "Fondo Multilateral de Inversiones (FOMIN)",
+  "type": "org",
+  "category": "funder",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.iadb.org/es/quienes-somos/institucional/fondo-multilateral-de-inversiones-fomin",
+  "page": null,
+  "notes": "P3-22 — funder",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia"
+  },
+  "nexus": {
+   "card_slug": null
+  },
+  "card": {
+   "ecosystem_role": "IADB early-stage equity and mezzanine for MSMEs.",
+   "description": "El Fondo Multilateral de Inversiones del BID apoya el desarrollo empresarial de pequeñas y medianas empresas en América Latina y el Caribe."
+  }
+ },
+ {
+  "id": "co-jica-colombia",
+  "name": "JICA Colombia",
+  "type": "org",
+  "category": "international",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.jica.go.jp/english/overseas/colombia/index.html",
+  "page": null,
+  "notes": "P3-22 — international",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia"
+  },
+  "nexus": {
+   "card_slug": null
+  },
+  "card": {
+   "ecosystem_role": "Japanese bilateral cooperation agency in Colombia.",
+   "description": "The domestic armed conflict in Colombia lasting more than 50 years has brought about deterioration of public security and large numbers of conflict victims."
+  }
+ },
+ {
+  "id": "co-giz-colombia",
+  "name": "GIZ Colombia",
+  "type": "org",
+  "category": "international",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.giz.de/en/html/index.html",
+  "page": null,
+  "notes": "P3-22 — international; mirror pe-giz",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia"
+  },
+  "nexus": {
+   "card_slug": null
+  },
+  "card": {
+   "ecosystem_role": "German development cooperation implementing climate and governance projects.",
+   "description": "Die GIZ unterstützt die deutsche Entwicklungszusammenarbeit in Partnerländern weltweit, einschließlich Klima- und Umweltprogramme in Kolumbien."
+  }
+ },
+ {
+  "id": "co-cooperacion-suiza-seco",
+  "name": "Cooperación Suiza (SECO) en Colombia",
+  "type": "org",
+  "category": "international",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.eda.admin.ch/bogota",
+  "page": null,
+  "notes": "P3-22 — international",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia"
+  },
+  "nexus": {
+   "card_slug": null
+  },
+  "card": {
+   "ecosystem_role": "Swiss economic cooperation supporting sustainable economies.",
+   "description": "La Embajada de Suiza y la cooperación económica SECO apoyan iniciativas de desarrollo sostenible y clima en Colombia."
+  }
+ },
+ {
   "name": "ASEP",
   "type": "org",
   "category": "corporate",
