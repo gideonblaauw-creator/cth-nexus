@@ -12287,12 +12287,12 @@
    "precision": "country",
    "country": "Colombia",
    "city": "Bogotá",
-   "source_url": "https://www.grupoaval.com/wps/portal/aval/portafolio-de-marcas/corficolombiana"
+   "source_url": "https://www.corficolombiana.com/"
   },
   "nexus": {},
   "card": {
    "ecosystem_role": "Development finance company of Grupo Aval.",
-   "description": "Corficolombiana"
+   "description": ""
   }
  },
  {
@@ -12356,6 +12356,26 @@
   }
  },
  {
+  "id": "co-inversor-colombia",
+  "name": "Inversor Colombia",
+  "type": "org",
+  "category": "funder",
+  "country": "Colombia",
+  "city": "Bogotá",
+  "website": "https://www.inversor.org.co/",
+  "geo": {
+   "precision": "country",
+   "country": "Colombia",
+   "city": "Bogotá",
+   "source_url": "https://www.inversor.org.co/"
+  },
+  "nexus": {},
+  "card": {
+   "ecosystem_role": "Impact investment fund manager for purpose-driven companies in Colombia.",
+   "description": "Fondos con Propósito: son el vehículo de Inverisón de Impacto que canaliza recursos hacia empresas que cuentan con modelos de negocio innovadores, y que tienen en su ADN generar un impacto social y ambiental positivo en su entorno."
+  }
+ },
+ {
   "id": "co-jica-colombia",
   "name": "JICA Colombia",
   "type": "org",
@@ -12373,26 +12393,6 @@
   "card": {
    "ecosystem_role": "Japanese bilateral cooperation agency in Colombia.",
    "description": "The domestic armed conflict in Colombia lasting more than 50 years has brought about deterioration of public security and large numbers of conflict victims."
-  }
- },
- {
-  "id": "co-mi-banco-bbva-microcredito",
-  "name": "Mi Banco (Fundación Microfinanzas BBVA)",
-  "type": "org",
-  "category": "funder",
-  "country": "Colombia",
-  "city": "Bogotá",
-  "website": "https://www.mibanco.com.co/",
-  "geo": {
-   "precision": "country",
-   "country": "Colombia",
-   "city": "Bogotá",
-   "source_url": "https://www.mibanco.com.co/"
-  },
-  "nexus": {},
-  "card": {
-   "ecosystem_role": "Microfinance institution backing inclusive finance and SME credit.",
-   "description": "En Mibanco, ofrecemos créditos y soluciones financieras adaptadas a tus necesidades."
   }
  }
 ]

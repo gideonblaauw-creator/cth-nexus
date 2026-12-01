@@ -9,7 +9,7 @@
 
 | Dimension | Peru (done) | Colombia (now) | Gap |
 | --- | ---: | ---: | --- |
-| Actor rows (`pe-*` / `co-*`) | 296 | 114 | Depth and redundancy below Peru |
+| Actor rows (`pe-*` / `co-*`) | 296 | 114 | Depth and redundancy below Peru (P3-22 fix 2: `co-inversor-colombia` in, invalid Mi Banco funder out) |
 | Categories used (no `startup` on CO list) | 12 incl. `startup` (6) | 11 (no `startup`) | CO list is capped ~10/field; Peru scales by sector |
 | Actors per category (min / max) | 4 media / 84 corporate | 10 min per CO category | P3-22 floor met: **finance 12**, **funder 10**, **international 12** |
 | Geo `address` pins | 97 | 26 | **88** CO pins `precision: country` only (incl. +9 P3-22) |

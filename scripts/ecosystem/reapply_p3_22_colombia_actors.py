@@ -12,6 +12,7 @@ REPORT = ROOT / "ops" / "ecosystem" / "colombia-v1-merge-report.json"
 
 LEGACY_P3_22 = [
     "co-fomin-iadb",
+    "co-mi-banco-bbva-microcredito",
 ]
 
 
@@ -28,7 +29,8 @@ def main() -> None:
 
     rep = json.loads(REPORT.read_text(encoding="utf-8")) if REPORT.is_file() else {}
     added = set(rep.get("added_ids") or [])
-    added -= {"co-fomin-iadb"}
+    added -= set(rep.get("p3_22_added") or [])
+    added -= set(LEGACY_P3_22)
     added |= set(new_ids)
     rep["added_ids"] = sorted(added)
     rep["p3_22_added"] = new_ids

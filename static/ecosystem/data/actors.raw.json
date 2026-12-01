@@ -11652,19 +11652,19 @@
   "city": "Bogotá",
   "website": "https://www.corficolombiana.com/",
   "page": null,
-  "notes": "P3-22 — finance; Grupo Aval portfolio page",
+  "notes": "P3-22 — finance; quote_unverified (corficolombiana.com is JS-only)",
   "geo": {
    "precision": "country",
    "country": "Colombia",
    "city": "Bogotá",
-   "source_url": "https://www.grupoaval.com/wps/portal/aval/portafolio-de-marcas/corficolombiana"
+   "source_url": "https://www.corficolombiana.com/"
   },
   "nexus": {
    "card_slug": null
   },
   "card": {
    "ecosystem_role": "Development finance company of Grupo Aval.",
-   "description": "Corficolombiana"
+   "description": ""
   }
  },
  {
@@ -11716,27 +11716,27 @@
   }
  },
  {
-  "id": "co-mi-banco-bbva-microcredito",
-  "name": "Mi Banco (Fundación Microfinanzas BBVA)",
+  "id": "co-inversor-colombia",
+  "name": "Inversor Colombia",
   "type": "org",
   "category": "funder",
   "country": "Colombia",
   "city": "Bogotá",
-  "website": "https://www.mibanco.com.co/",
+  "website": "https://www.inversor.org.co/",
   "page": null,
-  "notes": "P3-22 — funder; replaces duplicate FOMIN/IDB Lab row",
+  "notes": "P3-22 — funder; impact investment manager (from CANDIDATES backlog)",
   "geo": {
    "precision": "country",
    "country": "Colombia",
    "city": "Bogotá",
-   "source_url": "https://www.mibanco.com.co/"
+   "source_url": "https://www.inversor.org.co/"
   },
   "nexus": {
    "card_slug": null
   },
   "card": {
-   "ecosystem_role": "Microfinance institution backing inclusive finance and SME credit.",
-   "description": "En Mibanco, ofrecemos créditos y soluciones financieras adaptadas a tus necesidades."
+   "ecosystem_role": "Impact investment fund manager for purpose-driven companies in Colombia.",
+   "description": "Fondos con Propósito: son el vehículo de Inverisón de Impacto que canaliza recursos hacia empresas que cuentan con modelos de negocio innovadores, y que tienen en su ADN generar un impacto social y ambiental positivo en su entorno."
   }
  },
  {
