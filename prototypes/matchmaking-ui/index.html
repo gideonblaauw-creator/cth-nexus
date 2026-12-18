@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleantechHUB · Nexus Matchmaking · UI Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-nexus-page="ecosystem" class="persona-founder">
+  <div class="proto-banner">
+    <span><strong>Interactive UI Prototype</strong> · Sample Data (Zero Live PII)</span>
+    <div class="proto-banner-actions">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-boundary">Data Boundary Inspector</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-reset">Reset Demo</button>
+    </div>
+  </div>
+
+  <nav class="nexus-nav" aria-label="Nexus">
+    <a class="nav-brand" href="https://nexus.cleantechhub.net/p/home" target="_blank" rel="noopener">
+      <span class="nav-logo-mark">Cleantech<em>HUB</em></span>
+      <span class="nav-nexus-pill">NEXUS</span>
+    </a>
+    <div class="nav-links" id="nexus-nav-links"></div>
+    <div class="nav-tools">
+      <span class="match-title">Matchmaking</span>
+    </div>
+  </nav>
+
+  <header class="app-header">
+    <div>
+      <h1>CleantechHUB · Nexus Matchmaking</h1>
+      <p class="sub">Impact Summit baseline · explainable compatibility · double opt-in intros</p>
+    </div>
+    <div class="header-controls">
+      <label>
+        <span class="sr-only">Persona</span>
+        <select id="persona-select" class="persona-select" aria-label="Persona switcher"></select>
+      </label>
+      <button type="button" class="btn btn-primary" id="btn-inbox">
+        Intro Inbox <span class="badge badge-pending hidden" id="inbox-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="lane-bar" role="tablist" aria-label="Matching lanes">
+    <button type="button" class="lane-tab active" data-lane="l4" role="tab" aria-selected="true">
+      <span class="lane-code">L4</span> Event / Summit
+    </button>
+    <button type="button" class="lane-tab" data-lane="l2" role="tab">
+      <span class="lane-code">L2</span> B2B Corporate ↔ Startup
+    </button>
+    <button type="button" class="lane-tab" data-lane="l1" role="tab">
+      <span class="lane-code">L1</span> Angel ↔ Founder
+    </button>
+    <button type="button" class="lane-tab" data-lane="l3" role="tab">
+      <span class="lane-code">L3</span> Mentor ↔ Mentee
+    </button>
+    <button type="button" class="lane-tab" data-lane="l5" role="tab">
+      <span class="lane-code">L5</span> Ecosystem / Grant
+    </button>
+  </div>
+
+  <!-- L4 Event / Summit -->
+  <section id="lane-l4" class="lane-panel active" role="tabpanel">
+    <div class="privacy-bar">L4 · Public org cards + session state in browser demo only. Intros sync to Intro Inbox (simulated Appwrite).</div>
+    <div class="subtab-bar" id="l4-subtabs">
+      <button type="button" class="subtab active" data-l4="overview">Overview</button>
+      <button type="button" class="subtab" data-l4="profile">My Profile</button>
+      <button type="button" class="subtab" data-l4="marketplace">Marketplace</button>
+      <button type="button" class="subtab" data-l4="graph">Network Graph</button>
+      <button type="button" class="subtab" data-l4="matches">My Matches</button>
+      <button type="button" class="subtab" data-l4="rooms">Rooms &amp; Ops</button>
+    </div>
+    <div id="l4-overview" class="l4-view active">
+      <div class="kpi-grid" id="l4-kpis"></div>
+      <div class="chart-wrap">
+        <canvas id="sector-chart" height="220"></canvas>
+      </div>
+    </div>
+    <div id="l4-profile" class="l4-view">
+      <div class="profile-editor card-grid" style="grid-template-columns: 1fr;">
+        <div class="org-card" id="profile-editor-root"></div>
+      </div>
+    </div>
+    <div id="l4-marketplace" class="l4-view">
+      <div class="filter-bar" id="marketplace-filters"></div>
+      <div class="card-grid" id="marketplace-grid"></div>
+    </div>
+    <div id="l4-graph" class="l4-view">
+      <div class="graph-toolbar">
+        <label><input type="checkbox" id="toggle-synergy-edges" /> Highlight two-way synergies</label>
+        <span class="meta">Drag · scroll zoom · click node for breakdown</span>
+      </div>
+      <div id="network-graph"></div>
+    </div>
+    <div id="l4-matches" class="l4-view">
+      <div class="filter-bar">
+        <button type="button" class="btn btn-secondary" id="export-matches-csv">Export CSV</button>
+      </div>
+      <div class="card-grid" id="matches-list"></div>
+    </div>
+    <div id="l4-rooms" class="l4-view">
+      <div class="room-list" id="room-list"></div>
+      <button type="button" class="btn btn-primary btn-sm staff-only" id="walkin-sim" style="margin-top:16px">Walk-in Check-in</button>
+    </div>
+  </section>
+
+  <!-- L2 B2B -->
+  <section id="lane-l2" class="lane-panel" role="tabpanel">
+    <div class="privacy-bar">L2 · Procurement challenges are public; commercial terms unlock after pilot intro acceptance.</div>
+    <div class="l2-layout">
+      <div>
+        <h2 style="margin-top:0;color:var(--deep-blue)">Corporate Pilot &amp; Procurement Board</h2>
+        <div id="challenge-board"></div>
+      </div>
+      <div>
+        <h2 style="margin-top:0;color:var(--deep-blue)" id="l2-detail-title">Select a challenge</h2>
+        <div id="challenge-detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- L1 Angel -->
+  <section id="lane-l1" class="lane-panel" role="tabpanel">
+    <div class="gated-notice">
+      <strong>Confidential Gated Lane</strong> — Cap tables, pitch decks, and founder contacts live strictly in private VPS Appwrite collections, never in static HTML. This prototype shows anonymized teasers until double opt-in acceptance.
+    </div>
+    <div class="filter-bar investor-only" id="thesis-filters"></div>
+    <div class="card-grid" id="teaser-grid"></div>
+  </section>
+
+  <!-- L3 Mentor -->
+  <section id="lane-l3" class="lane-panel" role="tabpanel">
+    <div class="privacy-bar">L3 · Office hours aligned with Nexus Mentor Directory · sample slots only.</div>
+    <div class="filter-bar" id="mentor-filters"></div>
+    <div class="card-grid" id="mentor-grid"></div>
+    <div class="org-card" id="session-feedback-preview" style="margin-top:20px;max-width:520px"></div>
+  </section>
+
+  <!-- L5 Grant -->
+  <section id="lane-l5" class="lane-panel" role="tabpanel">
+    <div class="privacy-bar">L5 · Open calls · assemble consortium roles with live readiness meter (sample actors).</div>
+    <div class="consortium-layout">
+      <div>
+        <h2 style="margin-top:0;color:var(--deep-blue)">Open Calls</h2>
+        <div id="grant-list"></div>
+      </div>
+      <div>
+        <h2 style="margin-top:0;color:var(--deep-blue)" id="grant-builder-title">Consortium Builder</h2>
+        <div id="grant-builder"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="graph-tooltip" id="graph-tooltip"></div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="drawer" id="drawer-breakdown" aria-label="Match breakdown">
+    <div class="drawer-header">
+      <h2>Explainable Match</h2>
+      <button type="button" class="close-btn" data-close="drawer-breakdown">&times;</button>
+    </div>
+    <div class="drawer-body" id="breakdown-body"></div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-primary" id="breakdown-request-intro">Request Intro</button>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="drawer-inbox" aria-label="Intro inbox">
+    <div class="drawer-header">
+      <h2>Double Opt-In Intro Inbox</h2>
+      <button type="button" class="close-btn" data-close="drawer-inbox">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="inbox-tabs">
+        <button type="button" class="btn btn-outline btn-sm inbox-filter active" data-inbox-filter="all">All</button>
+        <button type="button" class="btn btn-outline btn-sm inbox-filter" data-inbox-filter="pending">Pending</button>
+        <button type="button" class="btn btn-outline btn-sm inbox-filter" data-inbox-filter="accepted">Accepted</button>
+        <button type="button" class="btn btn-outline btn-sm inbox-filter" data-inbox-filter="declined">Declined</button>
+      </div>
+      <div id="inbox-list"></div>
+      <h3 style="font-size:13px;color:var(--deep-blue)">Simulated Appwrite audit_log</h3>
+      <div class="audit-log" id="audit-log"></div>
+    </div>
+  </aside>
+
+  <div class="modal" id="modal-boundary" role="dialog" aria-labelledby="boundary-title">
+    <div class="modal-header">
+      <h2 id="boundary-title">Data Boundary Inspector</h2>
+      <button type="button" class="close-btn" data-close="modal-boundary">&times;</button>
+    </div>
+    <div class="modal-body" id="boundary-content"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
