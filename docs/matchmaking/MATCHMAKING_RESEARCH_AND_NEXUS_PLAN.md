@@ -2,7 +2,7 @@
 
 **Audience:** Gideon Blaauw · Nexus / Origo Desk  
 **Authoring agent:** Cursor Cloud (ASD-STE100)  
-**Verification snapshot:** 2026-12-18 (UTC) — GitHub metadata via `api.github.com`; Reddit URLs fetched live; Impact Summit baseline from `https://cleantechhub.net/impactsummit/` (87 209 bytes, single-page app).
+**Verification snapshot:** 2026-12-18 (UTC) — GitHub metadata via `api.github.com`; Reddit URLs live-verified; X handles/followers/posts via **X Desk** (`/cursor/stores/bot/matchmaking-x-research.md`, 14 official handles, 67 cited `https://x.com/i/status/...` URLs); Impact Summit baseline from `https://cleantechhub.net/impactsummit/` (87 209 bytes, single-page app).
 
 ---
 
@@ -10,9 +10,11 @@
 
 CleantechHUB’s **Impact Value Marketplace** (`cleantechhub.net/impactsummit/`) is a strong **event-mode UX prototype**: taxonomy-based offer↔need matching, D3 constellation graph, Zoom room assignment, and lightweight “next step” logging. It is **not** production-grade for Nexus scale: participant PII is embedded in public HTML, there is no authenticated identity, no double opt-in, and persistence is browser `localStorage` plus a best-effort Google Apps Script queue.
 
-**Push-back (explicit):** There is **no** healthy ecosystem of high-star, turnkey, open-source repos whose primary purpose is *innovation & entrepreneurship matchmaking* (startup↔investor↔mentor with double opt-in). The rigorous Top 10 below **mixes archetypes**—event networking, community platforms, scheduling, and generic matching engines—and flags stale, archived, or misaligned projects rather than padding the list.
+**Push-back (explicit):** There is **no** high-star, turnkey OSS repo whose *primary* purpose is startup↔investor↔mentor matchmaking with double opt-in. X Desk found **no dedicated OSS startup–investor or mentor-matchmaking repo with meaningful X discussion**—only feature fragments across events, marketplaces, forums, and recommenders.
 
-**Recommendation:** Treat Impact Summit as the **product/UI baseline**, port matching logic to Nexus taxonomy (`CT-*`, sectors, stages), and add **Appwrite on VPS** for auth, match requests, consent, and scheduling—keeping **zero PII on public static pages**.
+**Recommendation (Gideon steer — avoid “everything-app” slop):** Ship **one shared Nexus core** (actors, `CT-*`, Appwrite auth, consent, zero public PII) plus **Lane 4 Event mode** (Impact Summit port) first, then **one** always-on lane (B2B, Mentor, Angel, or Ecosystem)—not all lanes at once.
+
+**Licence/product caveats (X-verified):** Cal.com **production** code went **closed source April 2026**; [`calcom/cal.diy`](https://github.com/calcom/cal.diy) is MIT but labelled **personal, non-production**. Sharetribe’s current product is **hosted SaaS** (legacy OSS archived; not confirmed OSS on X). **Indico** had **IGF 2026 registration outages** and **no verified official X handle**. **Cocorico** has **no verified X presence** for the marketplace project.
 
 ---
 
@@ -137,265 +139,282 @@ On load: `renderAll()` → `flushQueue(false)`; `online` event retries queue.
 | **LinkedIn-centric contact** | Conflicts with Nexus goal: no personal emails/phones on public pages |
 
 **Baseline verdict:** Excellent **event-day command center**; requires **auth + Appwrite + public/private split** before Nexus production.
+## Part 2 — Top 10 open-source repositories (Innovation & Entrepreneurship)
 
----
+### 2.0 Matching lanes matrix (Gideon requirement)
 
-## Part 2 — Top 10 open-source repositories (Innovation & Entrepreneurship matchmaking)
+Nexus matchmaking is **five lanes**, not one mega-product. Each OSS project below is tagged with lanes it **actually** serves—and lanes it **does not**.
+
+| Lane | ID | What it is | Nexus must own (not delegated to OSS wholesale) |
+|------|-----|------------|--------------------------------------------------|
+| **Angel ↔ Founder** | **L1** | Deal flow, stage/sector thesis, gated investor directory, warm double opt-in, confidentiality | Investor eligibility, NDA tiers, cap-table sensitivity |
+| **B2B / Corporate ↔ Startup** | **L2** | Pilots, procurement, challenge briefs, buyer↔vendor discovery | CT taxonomy fit, program-specific briefs |
+| **Mentor ↔ Mentee** | **L3** | Cohort programs, expertise tags, recurring 1:1 scheduling | CTH mentor roster + program calendar |
+| **Event / Summit** | **L4** | Time-boxed burst: rooms, presence, walk-ins, constellation, exports | Impact Summit parity + Nexus branding |
+| **Ecosystem / Grant / Funder ↔ Project** | **L5** | Consortium discovery, participatory challenges, public-good matching | Grant catalog + `static/ecosystem/` actors |
+
+```text
+                    Shared Nexus core (all lanes)
+    ┌──────────────────────────────────────────────────┐
+    │ Actor IDs · CT-* taxonomy · Appwrite auth        │
+    │ Double-opt-in consent · zero PII on public HTML   │
+    └─────────┬─────────┬─────────┬─────────┬──────────┘
+              │         │         │         │
+         L1 Angel   L2 B2B    L3 Mentor  L4 Event   L5 Ecosystem
+              │         │         │         │         │
+         (custom)   Mercur/    Discourse/ Impact   Decidim/
+                    Bagisto    Forem      Summit   challenges
+```
 
 ### 2.1 Method & rubric
 
-**Search scope:** GitHub API (`GET /repos/{owner}/{repo}`), GitHub search, live Reddit threads, deployment statistics where available. **Excluded:** padded dead repos, homework-scale CRUD with no deployments, proprietary-only networking SaaS.
+**Search scope:** `api.github.com/repos/...` (18 Dec 2026), live Reddit threads, X Desk read-only research ([`matchmaking-x-research.md`](/cursor/stores/bot/matchmaking-x-research.md)), [instances.mobilizon.org/stats](https://instances.mobilizon.org/stats) for Mobilizon federation.
 
-**Weighted rubric (100 points; X Desk slot reserved):**
+**Weighted rubric (100 points):**
 
 | Criterion | Weight | Notes |
 |-----------|--------|-------|
-| GitHub stars & repo health | 25% | Stars, last push, archived flag, fork activity |
-| Tangible matchmaking successes | 30% | Documented events, federations, production usage |
-| Reddit & community reviews | 20% | Real thread URLs only |
-| I&E fit & Nexus reusability | 25% | Event vs always-on; taxonomy; self-host; license |
-| **X signal (X Desk)** | *(parallel)* | See `X_SIGNAL_PENDING_X_DESK` column |
+| GitHub stars & repo health | **25%** | Stars, last push, archived flag |
+| Tangible matchmaking successes | **30%** | Production events, marketplaces, participation scale |
+| Reddit & **X** community reviews / followers | **20%** | Verified Reddit URL + official X handle, follower count, cited posts |
+| Lane fit & Nexus reusability | **25%** | Maps to **one** lane clearly; self-host; licence |
 
-**Archetypes used honestly:**
+**Dropped from Top 10:** repos with **0 stars**, **dormant** maintenance, or **no licence**—see §2.6.
 
-- **A** — Event / B2B matchmaking  
-- **B** — Two-sided marketplace / community  
-- **C** — Mentor / community matching  
-- **D** — Matching / recommender **engine** (domain-agnostic)  
-- **E** — Event infrastructure (scheduling/ticketing; **not** matchmaking-native)
+### 2.2 Ranked comparison table (Top 10)
 
-### 2.2 Ranked comparison table
+| Rank | Project | **Lanes (fit / NOT)** | GH / Framagit ★ | Licence | Last activity (UTC) | Stack | Reddit (verified) | X: handle (followers) | Cited X (verified) | Tangible successes | Score† |
+|------|---------|------------------------|-----------------|---------|---------------------|-------|-------------------|-------------------------|---------------------|-------------------|--------|
+| 1 | [mercurjs/mercur](https://github.com/mercurjs/mercur) | **L2** ✓ · L1 ✗ L3 ✗ L4 ✗ L5 ~ | **1 953** | MIT | 2026-12-18 | TypeScript | [r/medusajs — Mercur](https://www.reddit.com/r/medusajs/comments/1isew8p/mercur_open_source_marketplace_platform_to_build/) | @Mercurjs (**195**) | [Montelink advisor marketplace](https://x.com/i/status/2115352882807808106) | Montelink 1:1 consultations; B2B agri marketplace 30k+ farms ([load test](https://x.com/i/status/2132762604108193869)) | **88** |
+| 2 | [bagisto/bagisto](https://github.com/bagisto/bagisto) | **L2** ✓ · L1 ✗ L3 ✗ L4 ✗ L5 ✗ | **28 570** | MIT | 2026-12-18 | PHP/Laravel | [r/ecommerce — Bagisto multi-vendor](https://www.reddit.com/r/ecommerce/comments/1pn76ay/any_recommendations_for_a_self_hosted_open_source/) | @BagistoShop (**1 187**) | [OSS marketplace recommendation](https://x.com/i/status/2117384457858453913) | Multi-vendor marketplace + payouts ([commission](https://x.com/i/status/2132360282681094366)) | **86** |
+| 3 | [pretalx/pretalx](https://github.com/pretalx/pretalx) | **L4** ✓ · L1–L3 ✗ L5 ✗ | **966** | AGPL-3.0 | 2026-12-17 | Python | [r/selfhosted — pretalx CfP](https://www.reddit.com/r/selfhosted/comments/1w3cv46/abstract_management_software_that_doesnt_force/) | @pretalx (**304**) | [DevOpsDays → Pretalx+Pretix](https://x.com/i/status/2131092761084403881) | BSidesLDN/SF ([schedule](https://x.com/i/status/2128047770015617240), [CFP](https://x.com/i/status/2119905046758310087)) | **85** |
+| 4 | [pretix/pretix](https://github.com/pretix/pretix) | **L4** ✓ · L1–L3 ✗ L5 ✗ | **2 599** | AGPL-3.0‡ | 2026-12-18 | Python | [r/EventProduction — pretalx/pretix](https://www.reddit.com/r/EventProduction/comments/1qohiuv/alternatives_to_cvent/) | @pretixeu (**747**) | [OSS Eventbrite alternative](https://x.com/i/status/2123466619477221810) | Door scan/check-in ([80-person event](https://x.com/i/status/2128432154434801889)) | **84** |
+| 5 | [fossasia/eventyay](https://github.com/fossasia/eventyay) | **L4** ✓ · L1–L3 ✗ L5 ✗ | **1 764** | *(see repo)* | 2026-12-18 | Python/Vue | [r/selfhosted — FOSSASIA Open Event](https://www.reddit.com/r/selfhosted/comments/13eewub/selfhosted_open_source_software_for_event/) | @eventyay (**512**); @fossasia (**7 917**) | [Contributor merge](https://x.com/i/status/2126936825684279657) | Devcon 8 showcase ([post](https://x.com/i/status/2117596881505415582)) | **81** |
+| 6 | [discourse/discourse](https://github.com/discourse/discourse) | **L3** ✓ · L4 ~ · L1 ✗ L2 ✗ | **48 206** | GPL-2.0 | 2026-12-18 | Ruby | [r/selfhosted — Discourse](https://www.reddit.com/r/selfhosted/comments/k6e42i/self_hosted_open_source_forum_systems/) | @discourse (**11 849**) | [Best OSS forum](https://x.com/i/status/2120554737179275694) | Mentor/cohort communities; A/V rooms ([post](https://x.com/i/status/2128622597881409821)) | **80** |
+| 7 | [forem/forem](https://github.com/forem/forem) | **L3** ✓ · L1 ✗ L2 ✗ L4 ✗ | **22 850** | AGPL-3.0 | 2026-12-18 | Ruby/Preact | [r/selfhosted — Forem](https://www.reddit.com/r/selfhosted/comments/pb000a/is_there_any_selfhosted_private_community_software/) | @forem (**5 781**) | [Maintainer merge](https://x.com/i/status/2130156638028042313) | DEV communities; peer networking ([post](https://x.com/i/status/2122974926114271396)) | **79** |
+| 8 | [gorse-io/gorse](https://github.com/gorse-io/gorse) | **Engine** for L1–L3 · not a lane UI | **9 963** | Apache-2.0 | 2026-12-18 | Go | [r/BestGitHubRepos — Gorse](https://www.reddit.com/r/BestGitHubRepos/comments/1wy5jxf/gorse_an_opensource_recommender_system_written_in/) | @gorse_io (**98**) | [v0.5 release](https://x.com/i/status/2003131542365999544) | REST recommender behind Nexus scoring v2 | **77** |
+| 9 | [decidim/decidim](https://github.com/decidim/decidim) | **L5** ✓ · L1–L4 ✗ | **1 874** | AGPL-3.0 | 2026-12-18 | Ruby | [r/selfhosted — Decidim](https://www.reddit.com/r/selfhosted/comments/l1an1t/electionvote_service/) | @decidim_org (**4 537**) | [Barcelona participatory budget](https://x.com/i/status/2127746835909324874) | Brasil Participativo ([post](https://x.com/i/status/2122864051709755830)); NYC MoU 2026 ([post](https://x.com/i/status/2115195565755731973)) | **76** |
+| 10 | [calcom/cal.diy](https://github.com/calcom/cal.diy) | **L1/L3 adjunct** (scheduling) · not discovery | **50 938** | MIT† | 2026-11-13 | TypeScript | [r/selfhosted — cal.com](https://www.reddit.com/r/selfhosted/comments/1bvn4vw/anyone_use_calcom_selfhosted_for_scheduling_and/) | @calcom (**19 164**) | [April 2026 fork caveat](https://x.com/i/status/2131247605258875232) | Post-accept 1:1 slots; †non-production fork ([post](https://x.com/i/status/2131016112636653996)) | **72** |
 
-| Rank | Project | Archetype | Verified GH stars | License | Last push (UTC) | Primary stack | Reddit review (verified URL) | X handle | Tangible successes | Nexus fit (1–5) | Rubric score† |
-|------|---------|-----------|-------------------|---------|-----------------|---------------|------------------------------|----------|-------------------|-----------------|---------------|
-| 1 | [VheissuLabs/MeetMe](https://github.com/VheissuLabs/MeetMe) | **A** | **0** | MIT | 2026-10-14 | Laravel, Vue, Reverb | [r/laravel — MeetMe](https://www.reddit.com/r/laravel/comments/1v5e88l/meetme/) | `X_SIGNAL_PENDING_X_DESK` | Production at **Laracon US** (conference networking game; QR + leaderboard) | 5 | **78** |
-| 2 | [aiDotEngineer/network](https://github.com/aiDotEngineer/network) | **A** | **85** | None declared | 2023-10-10 | TypeScript | *(no dedicated Reddit thread found)* | `X_SIGNAL_PENDING_X_DESK` | Positions as generative attendee matching; repo dormant since 2023 | 4 | **62** |
-| 3 | [calcom/cal.diy](https://github.com/calcom/cal.diy) *(formerly cal.com)* | **E** *(scheduling)* | **50 938** | MIT | 2026-11-13 | TypeScript, Prisma | [r/selfhosted — cal.com scheduling](https://www.reddit.com/r/selfhosted/comments/1bvn4vw/anyone_use_calcom_selfhosted_for_scheduling_and/) | `@calcom` *(public handle; followers pending X Desk)* | Widely self-hosted; intro **scheduling** after match acceptance | 4 | **76** |
-| 4 | [googleforgames/open-match](https://github.com/googleforgames/open-match) | **D** | **3 429** | Apache-2.0 | 2026-07-12 | Go, gRPC | [r/gamedev — Open Match](https://www.reddit.com/r/gamedev/comments/9etg3y/open_source_matchmaker_framework_from_google/) | `X_SIGNAL_PENDING_X_DESK` | Production game matchmaking; pattern for **extensible matchers** | 3 | **71** |
-| 5 | [framasoft/mobilizon](https://framagit.org/framasoft/mobilizon) *(canonical; not mirrored on GH)* | **B** | **N/A on GitHub** | AGPL-3.0 | Active (Framasoft 2026 releases) | Elixir/Phoenix | [r/selfhosted — Mobilizon 3.1](https://www.reddit.com/r/selfhosted/comments/13xcyfm/mobilizon_version_31_is_out/) | `@framasoft` | **[instances.mobilizon.org/stats](https://instances.mobilizon.org/stats):** 89 instances, 35 461 users, 481 828 events (2026-12-18) | 3 | **74** |
-| 6 | [humhub/humhub](https://github.com/humhub/humhub) | **C** | **6 800** | AGPL-3.0 (+ proprietary dual license) | 2026-12-18 | PHP | *(no strong matchmaking-specific thread)* | `@humhub` | Enterprise social networks; groups, spaces, partner portals | 3 | **68** |
-| 7 | [opencollective/opencollective](https://github.com/opencollective/opencollective) | **B** | **2 297** | MIT | 2026-11-30 | TypeScript | [r/opensource — funding via OC](https://www.reddit.com/r/opensource/comments/14wh9n3/how_do_i_find_popular_opensource_projects_that/) | `@opencollective` | Powers collective funding for thousands of OSS / community projects | 3 | **67** |
-| 8 | [indico/indico](https://github.com/indico/indico) | **E** | **2 142** | MIT | 2026-12-18 | Python | [r/selfhosted — Indico](https://www.reddit.com/r/selfhosted/comments/88avcc/indico_the_effortless_open_source_tool_for_event/) | `@indico_cern` | CERN-born; major physics/academic conferences | 3 | **66** |
-| 9 | [polaroi8d/cactoide](https://github.com/polaroi8d/cactoide) | **B** | **397** | AGPL-3.0 | 2026-08-20 | Svelte | [r/selfhosted — small-group RSVP](https://www.reddit.com/r/selfhosted/comments/1n1sro0/meetupcom_eventribe_alternative_for_small_groups/) | `X_SIGNAL_PENDING_X_DESK` | Self-hosted federated RSVP / meetup alternative | 3 | **64** |
-| 10 | [pretalx/pretalx](https://github.com/pretalx/pretalx) | **E** | **966** | AGPL-3.0 | 2026-12-17 | Python | [r/selfhosted — pretalx CfP/scheduling](https://www.reddit.com/r/selfhosted/comments/1w3cv46/abstract_management_software_that_doesnt_force/) | `X_SIGNAL_PENDING_X_DESK` | Self-hosted CfP + programme; cited in [r/EventProduction Cvent alternatives](https://www.reddit.com/r/EventProduction/comments/1qohiuv/alternatives_to_cvent/) | 3 | **63** |
+‡Pretix AGPL-3.0 per project docs; GitHub API returns `NOASSERTION`.  
+†Cal.com commercial production **closed April 2026**; `cal.diy` README: personal non-production use.
 
-†Rubric scores are **transparent engineering judgments** from the weights above; **X Desk** may adjust rankings when live follower/sentiment data arrives.
+### 2.3 Verified product & licence caveats (X Desk)
 
-### 2.3 `X_SIGNAL_PENDING_X_DESK` (explicit section)
+| Project | Caveat |
+|---------|--------|
+| **Cal.com / cal.diy** | Production codebase **closed source April 2026**; MIT fork **non-production** ([thread](https://x.com/i/status/2131247605258875232), [README concern](https://x.com/i/status/2131016112636653996)). |
+| **Sharetribe** | X: **hosted marketplace SaaS**; `sharetribe/sharetribe` **2 451** ★; OSS status of current product **unconfirmed**. |
+| **Indico** | **IGF 2026** registration failures ([IGF](https://x.com/i/status/2131314309842018481)); **no verified official X handle**. |
+| **Cocorico** | **No verified X presence** for marketplace project. |
+| **Open Collective** | @opencollect (**13 226** followers): donations, **not** matchmaking—excluded from Top 10. |
 
-Parallel X Desk work should append:
+### 2.4 Per-repo cards (steal / avoid / lanes)
 
-| Project | GitHub | X handle (candidate) | Followers | Recent sentiment |
-|---------|--------|----------------------|-----------|------------------|
-| MeetMe | VheissuLabs/MeetMe | TBD | `PENDING` | `PENDING` |
-| network | aiDotEngineer/network | TBD | `PENDING` | `PENDING` |
-| Cal.com | calcom/cal.diy | @calcom | `PENDING` | `PENDING` |
-| Open Match | googleforgames/open-match | TBD | `PENDING` | `PENDING` |
-| Mobilizon | framagit | @framasoft | `PENDING` | `PENDING` |
-| HumHub | humhub/humhub | @humhub | `PENDING` | `PENDING` |
-| Open Collective | opencollective/opencollective | @opencollective | `PENDING` | `PENDING` |
-| Indico | indico/indico | @indico_cern | `PENDING` | `PENDING` |
-| Cactoide | polaroi8d/cactoide | TBD | `PENDING` | `PENDING` |
-| pretalx | pretalx/pretalx | TBD | `PENDING` | `PENDING` |
+#### 1 — Mercur — **L2**
 
-### 2.4 Per-repo cards (what to steal / avoid)
+- **Steal:** Service marketplaces (advisor bookings) without platform take-rate framing on X.
+- **Avoid:** Full SKU commerce if Nexus only needs intro workflow.
+- **X:** https://x.com/i/status/2115718780970041775
 
-#### 1 — VheissuLabs/MeetMe (A)
+#### 2 — Bagisto — **L2**
 
-- **Steal:** QR-based **structured networking loop**, live leaderboard, post-event recap email, configurable `meetme.php` event pack.
-- **Avoid:** Single-event SQLite assumptions; Laravel stack may be heavier than Nexus static-first site.
-- **Success evidence:** Author documents Laracon US deployment ([README](https://github.com/VheissuLabs/MeetMe)).
+- **Steal:** Multi-vendor payouts/commissions for regional cleantech marketplaces.
+- **Avoid:** Catalog-first when relationship-first matching is the goal.
+- **X:** https://x.com/i/status/2133844752642814143
 
-#### 2 — aiDotEngineer/network (A)
+#### 3 — Pretalx — **L4**
 
-- **Steal:** Product framing: “generative matching” narrative for attendees.
-- **Avoid:** Stale codebase (2023); no license file on GitHub; unclear algorithm details.
-- **Success evidence:** None verified beyond README claim.
+- **Steal:** CfP → schedule continuity; attendee “star session” UX.
+- **Avoid:** Attendee↔attendee matching; organiser learning curve ([post](https://x.com/i/status/2118325367727427706)).
+- **X:** https://x.com/i/status/2131092761084403881
 
-#### 3 — calcom/cal.diy (E → scheduling layer)
+#### 4 — Pretix — **L4**
 
-- **Steal:** **Double opt-in to time**: public booking links, calendar sync, reminders.
-- **Avoid:** Enterprise feature split ([self-host vs cloud feature gap](https://www.reddit.com/r/selfhosted/comments/zirgvf/self_hosted_appointment_software_calandlylike/)); AGPL/enterprise nuances for some paths.
-- **Success evidence:** Massive adoption (50k+ stars); multiple self-host reports on Reddit.
+- **Steal:** Check-in scanning with Pretalx for CLAC-style summits.
+- **Avoid:** Unpatched CVE exposure ([claim](https://x.com/i/status/2114254633577353368)—verify before prod).
+- **X:** https://x.com/i/status/2127819784351830087
 
-#### 4 — googleforgames/open-match (D)
+#### 5 — Eventyay — **L4**
 
-- **Steal:** **Pluggable match functions**, ticket/assignment pattern, separation of **profiles vs matcher**.
-- **Avoid:** Kubernetes operational burden; game-domain docs; overkill for first Nexus phase.
-- **Success evidence:** Google OSS release; sustained commits through 2026-07-12.
+- **Steal:** FOSSASIA-maintained Django/Vue event stack.
+- **Avoid:** Thin organiser review signal on X (contributor-heavy).
+- **X:** https://x.com/i/status/2131457000517284103
 
-#### 5 — framasoft/mobilizon (B)
+#### 6 — Discourse — **L3**
 
-- **Steal:** Federated **event + group** model; privacy positioning; real-world instance federation stats.
-- **Avoid:** Not startup–investor specific; ActivityPub ops complexity; AGPL-3.0 network copyleft.
-- **Success evidence:** [instances.mobilizon.org/stats](https://instances.mobilizon.org/stats) (481k+ events).
+- **Steal:** Gated mentor categories, trust levels, live rooms.
+- **Avoid:** Replacing Appwrite intro consent; spam ops ([post](https://x.com/i/status/2128874786562466031)).
+- **X:** https://x.com/i/status/2132997590937411770
 
-#### 6 — humhub/humhub (C)
+#### 7 — Forem — **L3**
 
-- **Steal:** Spaces, follow graph, modular apps for **mentor directories** and gated investor rooms.
-- **Avoid:** PHP monolith; dual-license; not match-scoring out of the box.
-- **Success evidence:** Long-running OSS ESocial platform (6.8k stars, active 2026-12-18).
+- **Steal:** Branded startup communities; responsive maintainers.
+- **Avoid:** AGPL obligations; not L1 confidentiality.
+- **X:** https://x.com/i/status/2132912788108623882
 
-#### 7 — opencollective/opencollective (B)
+#### 8 — Gorse — **engine**
 
-- **Steal:** Transparency ledger for **financial intros**; collective ↔ backer relationship model.
-- **Avoid:** Not intro/match workflow; wrong UX for startup discovery.
-- **Success evidence:** De facto OSS funding rail (2.3k stars; referenced across r/opensource).
+- **Steal:** REST recommendations atop Nexus interaction logs.
+- **Avoid:** Opaque scores without taxonomy explainability.
+- **X:** https://x.com/i/status/2103808095474643229
 
-#### 8 — indico/indico (E)
+#### 9 — Decidim — **L5**
 
-- **Steal:** Mature **registration + timetable + export** for large summits.
-- **Avoid:** Heavy CERN-oriented UX; weak networking/matchmaking.
-- **Success evidence:** getindico.io production at CERN and global academia.
+- **Steal:** Participatory challenges and budgeting at scale.
+- **Avoid:** Angel/B2B deal flow; institutional politics ([critique](https://x.com/i/status/2115038395902935213)).
+- **X:** https://x.com/i/status/2127033428428411022
 
-#### 9 — polaroi8d/cactoide (B)
+#### 10 — cal.diy — **L1/L3 scheduling**
 
-- **Steal:** Lightweight **federated RSVP** for community programs without Meetup pricing.
-- **Avoid:** Early project (397 stars); not investor workflows.
-- **Success evidence:** Author self-host announcement on r/selfhosted (Aug 2025).
+- **Steal:** Calendar slots after Appwrite accept.
+- **Avoid:** Production scheduling without licence review ([contributor post](https://x.com/i/status/2132403523476418667)).
+- **X:** https://x.com/i/status/2131247605258875232
 
-#### 10 — pretalx/pretalx (E)
+### 2.5 Mobilizon & Open Match (honourable — not Top 10)
 
-- **Steal:** CfP → schedule **single source of truth** (sessions carry speakers forward).
-- **Avoid:** No attendee-to-attendee matching.
-- **Success evidence:** Community recommendations in r/selfhosted and r/EventProduction (2026).
+| Project | Notes |
+|---------|--------|
+| [kaihuri/mobilizon](https://framagit.org/kaihuri/mobilizon) | **163** Framagit ★ (activity **2026-12-18**); **481 828** federated events ([stats](https://instances.mobilizon.org/stats)); @JoinMobilizon (**940**) — [recommend](https://x.com/i/status/2124962654209155212). Fits **L4** discovery, not L1/L2. |
+| [googleforgames/open-match](https://github.com/googleforgames/open-match) | **3 429** ★; K8s matcher ([r/gamedev](https://www.reddit.com/r/gamedev/comments/9etg3y/open_source_matchmaker_framework_from_google/)); alternative to Gorse for custom functions. |
 
-### 2.5 Notable exclusions (honesty list)
+### 2.6 Notable exclusions & small event prototypes
 
-| Repo | Why excluded from Top 10 |
-|------|---------------------------|
-| [fossasia/open-event-server](https://github.com/fossasia/open-event-server) | **Archived** on GitHub; 3 000 stars but last push 2026-04-02; successor paths fragmented |
-| [OpenMeet-Team/openmeet-platform](https://github.com/OpenMeet-Team/openmeet-platform) | Promising Meetup replacement (68 stars) but younger than Cactoide/Mobilizon for federation |
-| [pairhub/pairhub](https://github.com/pairhub/pairhub) | Mentor/pair **programming**, not I&E (75 stars, stale 2023) |
-| [befriend-app/befriend-app](https://github.com/befriend-app/befriend-app) | Real-time social matching; README states **not for third-party deployment** |
-| High-star generic repos (Discourse, Mattermost, Saleor) | Community/commerce—not matchmaking without heavy customization |
+| Repo | Reason |
+|------|--------|
+| [VheissuLabs/MeetMe](https://github.com/VheissuLabs/MeetMe) | **0** ★ — **Small Event Prototype** for L4 UX ([r/laravel](https://www.reddit.com/r/laravel/comments/1v5e88l/meetme/)). |
+| [aiDotEngineer/network](https://github.com/aiDotEngineer/network) | **85** ★, dormant **2023**, **no licence**. |
+| [indico/indico](https://github.com/indico/indico) | IGF 2026 outages + no official X. |
+| [humhub/humhub](https://github.com/humhub/humhub) | CVE/compromise signal on X ([CVE post](https://x.com/i/status/2128611987919872031)). |
+| [fossasia/open-event-server](https://github.com/fossasia/open-event-server) | **Archived**. |
+| [sharetribe/sharetribe](https://github.com/sharetribe/sharetribe) | Hosted SaaS product on X; OSS unclear. |
+| Cocorico | No verified X. |
 
 ---
 
 ## Part 3 — Lessons learned (actionable rules)
 
-1. **Taxonomy-first matching beats opaque ML early.** Impact Summit’s labeled offers/needs + MeetMe’s icebreaker prompts outperform black-box scores for trust in LATAM ecosystem contexts.
+1. **One lane per release.** X Desk found no OSS “do everything” matchmaker; Nexus should ship **L4 Event** plus **one** always-on lane.
 
-2. **Separate “suggested match” from “intro accepted.”** Impact Summit shows suggestions publicly; Nexus requires **double opt-in** before revealing contact paths (Appwrite workflow).
+2. **Taxonomy-first matching beats opaque ML early.** Impact Summit `compat()` + explicit offers/needs; use **Gorse** only after interaction history exists.
 
-3. **Public catalog ≠ private matchmaking.** Static Nexus HTML may show **org-level** CT codes, sectors, stages; **never** emails, phones, or personal LinkedIn on public pages.
+3. **Separate “suggested match” from “intro accepted.”** Public suggestions → Appwrite double opt-in before contact or scheduling.
 
-4. **Event-burst mode and always-on mode are two products.** Port Impact Summit UI as **`/match/?mode=event&slug=impact-summit-2026`**; portfolio matching runs continuously off `startup-portfolio` / `/s/<slug>` entities.
+4. **Public catalog ≠ private matchmaking.** Org-level `CT-*`, sector, stage on static HTML; **never** personal email/phone/LinkedIn.
 
-5. **Scheduling is part of matchmaking.** Adopt Cal.com (or equivalent) **after** mutual acceptance—not as the discovery layer.
+5. **Scheduling is adjunct, not discovery.** **cal.diy** only after accept—and only with **April 2026 licence caveats** understood.
 
-6. **Graphs drive engagement; tables drive ops.** Keep D3 constellation for storytelling; staff need CSV + Appwrite dashboards (Impact Summit exports are the seed).
+6. **Event-burst ≠ always-on.** `/match/event/{slug}` vs `/match/` portfolio mode share core actors but different UX.
 
-7. **Cold start: profile completeness gates.** Require minimum fields (offer, need, CT sector, stage) before appearing in match results—Impact Summit already uses controlled vocabularies.
+7. **Graphs for engagement; tables for ops.** Keep Impact Summit D3 + CSV seeds; Appwrite audit for production.
 
-8. **Sync must be auditable.** Replace `no-cors` fire-and-forget with authenticated Appwrite APIs (IDs, timestamps, actor UID).
+8. **Licence and ops risk are matchmaking risk.** Indico outages, HumHub CVEs, Pretix patching, Cal.com fork limits—all argue for **thin OSS adoption** (patterns, not wholesale replace).
 
 ---
 
-## Part 4 — Build plan: Impact Summit baseline → Nexus integration
+## Part 4 — Build plan: lanes + Impact Summit baseline → Nexus
 
-### 4.1 Nexus touchpoints (read-budget sources only)
+### 4.1 Shared core primitives (all lanes)
+
+| Primitive | Nexus source | Appwrite (VPS) |
+|-----------|--------------|----------------|
+| Actor identity | `static/ecosystem/data/actors.json`, portfolio cards, `/s/<slug>` | `actors` collection linked to Nexus slug + `CT-*` |
+| Taxonomy | `startup-portfolio.html` filters + `bt-ct-*` badges | Offer/need tags, stage, sector, program |
+| Consent | — | `match_requests`, `match_responses`, audit_log |
+| Public vs private | Static site only | JWT-scoped PII, scheduling tokens |
+| Scoring v1 | Impact Summit `compat()` port | Optional **Gorse** feed for v2 |
+
+### 4.2 Lane-specific workflows (do not merge into one UI)
+
+| Lane | Nexus UI (static shell) | Borrow from Top 10 | Build custom in Appwrite |
+|------|---------------------------|--------------------|---------------------------|
+| **L1 Angel ↔ Founder** | Gated investor nav (`investors` 🔒 in `nexus-nav.js`) | cal.diy **only** for office hours (licence review) | Thesis filters, confidentiality tiers, warm intro chain |
+| **L2 B2B ↔ Startup** | “Request pilot” on `/s/<slug>` | Mercur/Bagisto **patterns** (not full cart) | Challenge briefs, buyer accounts, mutual accept |
+| **L3 Mentor ↔ Mentee** | Link from `mentor-directory` | Discourse/Forem **optional** community layer | Cohort enrollment, expertise tags, session caps |
+| **L4 Event / Summit** | **Impact Summit port** (primary Phase 1) | Pretalx/Pretix/Eventyay for **registration/CfP** if needed | Presence, walk-ins, rooms, constellation, exports |
+| **L5 Ecosystem / Grant** | `/ecosystem` cross-links | Decidim **patterns** for participatory calls | Consortium proposals, funder↔project matching |
+
+### 4.3 Nexus touchpoints (read-budget sources only)
 
 | Nexus surface | Path / artifact | Matchmaking integration |
 |---------------|-----------------|---------------------------|
-| Startup directory | `site/nexus-www/startup-portfolio.html` | Portfolio cards: filters by theme, stage, program, **`CT-*` taxonomy badges** (`bt-ct-*`). Add **“Request intro”** deep link → `/match/?actor=startup&slug={slug}` (gated). |
-| Compact profile pilot | `onepagers/sites/air4u/index.html` | Shows `CT-IN-001`, stage, link to `https://nexus.cleantechhub.net/s/air4u`. Mirror **“Match”** CTA on `/s/<slug>` templates. |
-| Global nav | `site/nexus-assets/nexus-nav.js` | New nav item e.g. `{ id: 'match', label: 'Match', labelEn: 'Match', href: '/match/' }` between Startups and Mentores. |
-| Ecosystem graph | `static/ecosystem/` (`actors.json`, `relations.json`, D3 modules) | Reuse **ego-network / actor-selected** patterns for “who should meet whom” viz; cross-link via `data/nexus-crosslinks.json`. |
-| Repo layout | Top-level: `site/`, `static/`, `onepagers/`, `docs/` | Host public match **shell** under `site/nexus-www/match/` (static shell); API calls → VPS Appwrite only after auth. |
+| Startup directory | `site/nexus-www/startup-portfolio.html` | **L2/L4:** “Request intro” → `/match/?lane=b2b&slug={slug}` (auth). |
+| Compact profile pilot | `onepagers/sites/air4u/index.html` | `CT-IN-001`, link to `/s/air4u`; lane-aware CTAs. |
+| Global nav | `site/nexus-assets/nexus-nav.js` | `{ id: 'match', label: 'Match', labelEn: 'Match', href: '/match/' }` between Startups and Mentores. |
+| Ecosystem graph | `static/ecosystem/` | **L5** viz + cross-links via `data/nexus-crosslinks.json`. |
+| Repo layout | `site/`, `static/`, `docs/` | Public shell: `site/nexus-www/match/`; APIs → Appwrite only. |
 
-### 4.2 Data & privacy split
+### 4.4 Data & privacy split
 
 ```text
 ┌─────────────────────────────────────────────┐
 │  nexus.cleantechhub.net (static, public)    │
-│  • Startup cards, CT codes, sectors, stages   │
-│  • Event match UI shell (no PII payloads)      │
+│  • Org-level CT codes, sectors, stages       │
+│  • Lane-specific shells (no PII payloads)    │
 └──────────────────┬──────────────────────────┘
-                   │ JWT session (Appwrite)
+                   │ JWT (Appwrite)
                    v
 ┌─────────────────────────────────────────────┐
 │  CTH self-hosted Appwrite (VPS)             │
-│  • Users, roles (staff / mentor / founder)  │
-│  • Match requests, accept/decline, blocks     │
-│  • Private contact preferences                │
-│  • Intro scheduling records                   │
+│  • lane, match_requests, responses, intros  │
+│  • event_presence, walk_ins (L4 staff tools)  │
 └─────────────────────────────────────────────┘
 ```
 
-### 4.3 Phased roadmap
+### 4.5 Phased roadmap (anti-bloat)
 
-#### Phase 1 — Baseline port & taxonomy wiring
+#### Phase 1 — **L4 Event mode** + taxonomy wiring
 
-**Scope**
+- Port Impact Summit UX to `site/nexus-www/match/event/{slug}/` (rooms, constellation, matches, exports).
+- Sanitized public actor feed (no names/LinkedIn); map offers/needs → `CT-*` + portfolio enums.
+- Wire portfolio + `/s/<slug>` CTAs with `?lane=` query.
+- **Effort:** ~2–3 person-weeks.
+- **GO:** Gideon approves public field schema.
+- **NO-GO:** Legal blocks removal of PII from summit-style public bundles.
 
-- Port Impact Summit matching UX into `site/nexus-www/match/` (views: directory, matches, graph, event rooms).
-- Replace inlined `BASE_DATA` with **sanitized public dataset** derived from Nexus actors (org name, slug, CT code, sector, stage, offer/need tags)—**no personal names/LinkedIn**.
-- Map Impact Summit Spanish offer/need enums → Nexus **`CT-*`** + `startup-portfolio` theme/stage enums.
-- Wire CTAs from portfolio cards and `/s/air4u`-style profiles.
+#### Phase 2 — Shared core: Appwrite auth + double opt-in
 
-**Effort (engineering):** ~2–3 person-weeks (UI port + data pipeline scripts + nav).
+- Collections for all lanes; enforce consent before contact reveal.
+- Staff-only L4 presence/walk-in tools.
+- **Effort:** ~4–6 person-weeks.
+- **GO:** Pen-test on PII boundaries.
+- **NO-GO:** No launch of contact reveal without end-to-end opt-in.
 
-**Risks:** Taxonomy drift between summit vocab and portfolio filters.
+#### Phase 3 — **One** always-on lane (Gideon choice)
 
-**GO gate:** Gideon signs off on **public field schema** (what appears on static HTML).
+Ship **only one** of the following in Phase 3—not parallel:
 
-**NO-GO:** If legal/comms cannot approve removal of personal LinkedIn from public summit data model.
+| Option | Lane | Rationale | OSS reference |
+|--------|------|-----------|----------------|
+| **A (default lean)** | **L2 B2B** | Aligns with portfolio + corporate pilots; Impact Summit offer/need maps cleanly | Mercur patterns |
+| **B** | **L3 Mentor** | Existing `mentor-directory` nav; Discourse/Forem optional | Discourse/Forem |
+| **C** | **L1 Angel** | Requires gated `investors` content + legal; highest confidentiality bar | Custom + cal.diy adjunct |
+| **D** | **L5 Ecosystem** | Extends `static/ecosystem/`; grant/consortium flows | Decidim patterns |
 
-#### Phase 2 — Auth, double opt-in, Appwrite persistence
+- Add **Gorse** only if interaction volume justifies v2 scoring.
+- **Effort:** ~5–8 person-weeks per chosen lane.
+- **GO:** Event mode stable + one lane acceptance rate &lt; spam threshold.
+- **NO-GO:** Do not start second always-on lane until first lane hits GO.
 
-**Scope**
+### 4.6 Suggested URL map
 
-- Appwrite collections: `actors`, `match_requests`, `match_responses`, `intros`, `events`, `audit_log`.
-- Flows: request intro → notify counterparty → accept/decline → optional Cal.com link reveal.
-- Migrate event-mode presence toggles to **staff-only** tools.
-- Retire Google Apps Script queue; authenticated REST with retry + idempotency.
-
-**Effort:** ~4–6 person-weeks (backend schema, auth integration, minimal admin UI).
-
-**Risks:** Appwrite VPS hardening; email delivery for notifications.
-
-**GO gate:** Security review (no PII leakage on public pages; JWT scopes tested).
-
-**NO-GO:** If double opt-in cannot be enforced end-to-end in Phase 2 scope—**do not** launch public “contact reveal.”
-
-#### Phase 3 — Always-on matching, event mode, scoring analytics
-
-**Scope**
-
-- Always-on scoring service (start with Impact Summit `compat()` rules; optional Open Match-style plugins later).
-- **Event mode** flag (Impact Summit parity: rooms, walk-ins, live KPIs).
-- Dashboards: match funnel, acceptance rate, intro completion, program-level CSV.
-- Optional: mentor/investor gated directories (`nexus-nav.js` already marks `investors` / `funders` as **gated**).
-
-**Effort:** ~6–10 person-weeks (analytics, scoring evolution, load testing).
-
-**Risks:** Matcher quality at 157+ startup scale; staff moderation load.
-
-**GO gate:** Pilot with one program (e.g. CLAC25) + Impact Summit replay; acceptance rate &lt; spam threshold.
-
-**NO-GO:** If Phase 2 auth/PII gates fail pen-test—pause always-on promotion.
-
-### 4.4 Suggested URL map
-
-| URL | Mode |
+| URL | Lane |
 |-----|------|
-| `nexus.cleantechhub.net/match/` | Always-on discovery (auth for actions) |
-| `nexus.cleantechhub.net/match/event/impact-summit-2026/` | Event burst (Zoom rooms, KPIs) |
-| `nexus.cleantechhub.net/s/{slug}` | Public profile → **Request intro** |
-| `nexus.cleantechhub.net/p/startup-portfolio` | Grid → match filters |
+| `nexus.cleantechhub.net/match/event/impact-summit-2026/` | **L4** |
+| `nexus.cleantechhub.net/match/?lane=b2b` | **L2** (if Option A) |
+| `nexus.cleantechhub.net/match/?lane=mentor` | **L3** (if Option B) |
+| `nexus.cleantechhub.net/s/{slug}` | Cross-lane entry (auth-gated actions) |
 
 ---
 
-## Part 5 — Gaps & dependencies
+## Part 5 — Remaining gaps
 
-| Gap | Owner / next step |
-|-----|-------------------|
-| X follower & sentiment scores | X Desk → fill `X_SIGNAL_PENDING_X_DESK` |
-| Canonical Mobilizon star count | Primary repo on **framagit**; GitHub mirrors not authoritative |
-| Appwrite VPS project IDs, collections | Origo Desk / infra (out of scope for this doc) |
-| Legal basis for processing match requests | CTH policy (LATAM / GDPR-style consent copy) |
-| Investor directory integration | Align with gated `/investors` nav routes |
+| Gap | Owner |
+|-----|--------|
+| Gideon: **Phase 3 lane A/B/C/D** | Product steer |
+| Appwrite schema & VPS | Origo Desk |
+| Legal/consent copy (L1 especially) | CTH policy |
+| cal.diy production suitability | Engineering + legal after April 2026 licence change |
 
 ---
 
@@ -411,13 +430,10 @@ const QUEUE_KEY = 'impact_summit_sync_queue_v1';
 ## Appendix B — Verification commands (reproducibility)
 
 ```bash
-# Impact Summit page size
 curl -sL "https://cleantechhub.net/impactsummit/" | wc -c
-
-# GitHub metadata examples
-curl -s "https://api.github.com/repos/VheissuLabs/MeetMe" | jq '{stars:.stargazers_count,pushed:.pushed_at,license:.license.spdx_id}'
-curl -s "https://api.github.com/repos/calcom/cal.diy" | jq '{stars:.stargazers_count,pushed:.pushed_at}'
-curl -s "https://api.github.com/repos/googleforgames/open-match" | jq '{stars:.stargazers_count,pushed:.pushed_at}'
+curl -s "https://api.github.com/repos/mercurjs/mercur" | jq '{stars:.stargazers_count,pushed:.pushed_at}'
+curl -s "https://api.github.com/repos/bagisto/bagisto" | jq '{stars:.stargazers_count,pushed:.pushed_at}'
+curl -sL "https://framagit.org/api/v4/projects/20125" | jq '{stars:.star_count,last_activity_at}'
 ```
 
 ---
